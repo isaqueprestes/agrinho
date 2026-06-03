@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoFarm Pro - Simulador de Ecossistema</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <h2>EcoFarm <span class="badge">PRO</span></h2>
+            <div class="time-card">
+                <p>Tempo de Simulação</p>
+                <div class="big-value">Dia <span id="txt-dia">1</span></div>
+                <p id="txt-estacao" class="sub-text">Estação: Primavera</p>
+            </div>
+            
+            <div class="market-card">
+                <h3>Finanças e Créditos</h3>
+                <p>Orçamento: <strong class="green-text">R$ <span id="txt-moeda">1000</span></strong></p>
+                <p>Créditos de Carbono: <strong class="blue-text"><span id="txt-carbono">0</span> CO₂e</strong></p>
+            </div>
+
+            <div class="alert-box" id="alertas">
+                <h4>Relatório Diário</h4>
+                <p id="txt-alerta">Simulador iniciado. Monitore os indicadores.</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Painel de Controle de Indicadores Ambientais</h1>
+            </header>
+
+            <section class="indicators-grid">
+                <div class="card-indicator">
+                    <div class="card-header">
+                        <span>Biodiversidade do Solo</span>
+                        <span id="val-solo" class="percentage">80%</span>
+                    </div>
+                    <div class="progress-bg"><div id="bar-solo" class="progress-fill solo" style="width: 80%;"></div></div>
+                </div>
+
+                <div class="card-indicator">
+                    <div class="card-header">
+                        <span>Reserva de Água Doce</span>
+                        <span id="val-agua" class="percentage">70%</span>
+                    </div>
+                    <div class="progress-bg"><div id="bar-agua" class="progress-fill agua" style="width: 70%;"></div></div>
+                </div>
+
+                <div class="card-indicator">
+                    <div class="card-header">
+                        <span>Emissões de Gases (GEE)</span>
+                        <span id="val-gee" class="percentage">20%</span>
+                    </div>
+                    <div class="progress-bg"><div id="bar-gee" class="progress-fill gee" style="width: 20%;"></div></div>
+                </div>
+            </section>
+
+            <section class="management-section">
+                <h2>Intervenções na Propriedade</h2>
+                
+                <div class="actions-group">
+                    <div class="action-card">
+                        <h4>Manejo de Cultivo</h4>
+                        <button class="btn btn-primary" onclick="acaoCultivar('monocultura')">Monocultura Comercial (Rápido)</button>
+                        <button class="btn btn-success" onclick="acaoCultivar('rotabio')">Rotação de Culturas + Orgânicos</button>
+                    </div>
+
+                    <div class="action-card">
+                        <h4>Recursos e Infraestrutura</h4>
+                        <button class="btn btn-warning" onclick="acaoInfra('agrofloresta')">Implantar Sistema Agroflorestal</button>
+                        <button class="btn btn-info" onclick="acaoInfra('gotejamento')">Instalar Irrigação por Gotejamento</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

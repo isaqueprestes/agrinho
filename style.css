@@ -1,0 +1,166 @@
+:root {
+    --bg-main: #121814;
+    --bg-card: #1a231c;
+    --text-main: #e2e8f0;
+    --text-muted: #94a3b8;
+    --primary: #10b981;
+    --primary-hover: #059669;
+    --danger: #ef4444;
+    --blue: #3b82f6;
+    --warning: #f59e0b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.app-container {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    width: 95vw;
+    max-width: 1400px;
+    height: 85vh;
+    background: #161f19;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    border: 1px solid #243329;
+}
+
+/* Sidebar */
+.sidebar {
+    background-color: var(--bg-card);
+    padding: 25px;
+    border-right: 1px solid #243329;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.badge {
+    background: var(--primary);
+    font-size: 0.6rem;
+    padding: 3px 6px;
+    border-radius: 4px;
+    vertical-align: middle;
+}
+
+.time-card, .market-card, .alert-box {
+    background: #222f26;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #2d3f33;
+}
+
+.big-value {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--primary);
+    margin: 5px 0;
+}
+
+.green-text { color: var(--primary); }
+.blue-text { color: var(--blue); }
+
+.alert-box h4 { color: var(--warning); margin-bottom: 5px;}
+.alert-box p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.4; }
+
+/* Conteúdo Principal */
+.main-content {
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    overflow-y: auto;
+}
+
+.indicators-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card-indicator {
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #243329;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+}
+
+.progress-bg {
+    background: #2d3f33;
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-fill.solo { background: #8b5cf6; }
+.progress-fill.agua { background: var(--blue); }
+.progress-fill.gee { background: var(--danger); }
+
+/* Seção de Ações */
+.actions-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 15px;
+}
+
+.action-card {
+    background: var(--bg-card);
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #243329;
+}
+
+.action-card h4 {
+    margin-bottom: 15px;
+    color: var(--text-muted);
+    border-bottom: 1px solid #243329;
+    padding-bottom: 5px;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    text-align: left;
+}
+
+.btn:active { transform: scale(0.99); }
+.btn-primary { background: #3b82f6; color: white; }
+.btn-success { background: #10b981; color: white; }
+.btn-warning { background: #f59e0b; color: #121814; }
+.btn-info { background: #06b6d4; color: white; }
+.btn:hover { filter: brightness(1.2); }
